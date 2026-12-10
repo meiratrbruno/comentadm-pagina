@@ -125,6 +125,19 @@ th{background:#fafafa;font-weight:600;color:#444}
 th.g{background:#eefbf4;color:#0f6b3a;border-left:1px solid #d3eede}
 td:nth-child(5),td:nth-child(6){border-left:1px solid #eceef1}
 .er{background:#fde4e4;color:#9a1f1f;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px}
+.panel[hidden]{display:none}
+.panels{min-height:210px}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;color:#0f6b3a;font-weight:600;font-size:12px}
+.live i{width:8px;height:8px;border-radius:50%;background:#28c840;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(40,200,64,.5)}100%{box-shadow:0 0 0 8px rgba(40,200,64,0)}}
+.tabs span{transition:background .15s}
+.tabs span.press{background:#dfe3e8}
+tr.hid{display:none}
+tr.new{animation:rowIn .6s ease}
+@keyframes rowIn{from{opacity:0;background:#e9fbf1}to{opacity:1;background:transparent}}
+.wa{background:#eef0f3;color:#555;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.wa:before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid #9aa0a8;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .sheet-cap{padding:10px 14px;font-size:12px;color:#777;background:#fafafa}
 
 .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -248,16 +261,35 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
       <h3>Seu registro de disparos</h3>
       <p>A planilha guarda <b>1 linha por comentário</b>. Duas colunas mostram o que saiu para cada cliente: a <b>resposta pública</b> no post e a <b>DM</b> com o link.</p>
     </div>
-    <div class="sheet" aria-label="Exemplo de planilha de controle">
-      <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:8px">ComentaDM · planilha de controle</span></div>
+    <div class="sheet" id="sheetDemo" aria-label="Exemplo de planilha de controle">
+      <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:8px">ComentaDM · planilha de controle</span><span class="live"><i></i>verificando a cada 5 min</span></div>
       <div class="tabs"><span>Automacoes</span><span class="on">Disparos</span><span>Config</span></div>
-      <div class="scroll">
-        <table>
-          <tr><th>Quando</th><th>Regra</th><th>Usuário</th><th>Comentário</th><th class="g">Disparo 1 · Resposta pública</th><th class="g">Disparo 2 · DM com o link</th></tr>
-          <tr><td>09/12 10:02</td><td>R1</td><td>@cliente.exemplo</td><td>Quero essa blusa</td><td><span class="ok">enviada · 10:02</span></td><td><span class="ok">enviada · 10:02</span></td></tr>
-          <tr><td>09/12 10:41</td><td>R1</td><td>@outra.cliente</td><td>QUERO</td><td><span class="ok">enviada · 10:41</span></td><td><span class="te">simulação</span></td></tr>
-          <tr><td>09/12 11:15</td><td>R1</td><td>@mais.uma</td><td>quero! tem no M?</td><td><span class="ok">enviada · 11:15</span></td><td><span class="er">erro · reenviar</span></td></tr>
-        </table>
+      <div class="panels">
+        <div class="panel scroll" hidden>
+          <table>
+            <tr><th>ID</th><th>Ativa</th><th>Modo</th><th>Palavra</th><th>Post</th><th>Resposta pública</th><th>Mensagem DM</th></tr>
+            <tr><td>R1</td><td>sim</td><td><span class="ok">ligado</span></td><td>QUERO</td><td>todos os posts</td><td>Te enviei por DM! 💌</td><td>Oi! Segue o link da peça: sualoja.com.br</td></tr>
+          </table>
+        </div>
+        <div class="panel scroll">
+          <table>
+            <tr><th>Quando</th><th>Regra</th><th>Usuário</th><th>Comentário</th><th class="g">Disparo 1 · Resposta pública</th><th class="g">Disparo 2 · DM com o link</th></tr>
+            <tbody id="logBody">
+            <tr><td>09/12 10:02</td><td>R1</td><td>@cliente.exemplo</td><td>Quero essa blusa</td><td class="c1"><span class="ok">enviada · 10:02</span></td><td class="c2"><span class="ok">enviada · 10:02</span></td></tr>
+            <tr><td>09/12 10:41</td><td>R1</td><td>@outra.cliente</td><td>QUERO</td><td class="c1"><span class="ok">enviada · 10:41</span></td><td class="c2"><span class="te">simulação</span></td></tr>
+            <tr><td>09/12 11:15</td><td>R1</td><td>@mais.uma</td><td>quero! tem no M?</td><td class="c1"><span class="ok">enviada · 11:15</span></td><td class="c2"><span class="er">erro · reenviar</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel scroll" hidden>
+          <table>
+            <tr><th>Configuração</th><th>Valor</th></tr>
+            <tr><td>Conta do Instagram</td><td><span class="ok">conectada</span></td></tr>
+            <tr><td>Verificação dos comentários</td><td>a cada 5 minutos</td></tr>
+            <tr><td>Modo padrão</td><td><span class="te">simulação</span></td></tr>
+            <tr><td>Prazo da resposta privada (Meta)</td><td>7 dias</td></tr>
+          </table>
+        </div>
       </div>
       <div class="sheet-cap">Exemplo ilustrativo com dados fictícios. Cada envio fica com status e horário, e a chave de controle evita responder o mesmo comentário duas vezes.</div>
     </div>
@@ -359,5 +391,40 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
 
 <div class="sticky"><a class="btn" href="#entrar">Montar o meu · R$ 97</a></div>
 
+<script>
+(function(){
+  var sheet=document.getElementById('sheetDemo');
+  if(!sheet||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tabs=[].slice.call(sheet.querySelectorAll('.tabs span'));
+  var panels=[].slice.call(sheet.querySelectorAll('.panel'));
+  var rows=[].slice.call(sheet.querySelectorAll('#logBody tr'));
+  rows.forEach(function(r){[].slice.call(r.querySelectorAll('.c1,.c2')).forEach(function(c){c.setAttribute('data-f',c.innerHTML);});});
+  var live=false;
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  async function wait(ms){await sleep(ms);while(!live){await sleep(250);}}
+  function show(i){tabs.forEach(function(t,k){t.classList.toggle('on',k===i);});panels.forEach(function(p,k){p.hidden=(k!==i);});}
+  async function click(i){tabs[i].classList.add('press');await wait(220);tabs[i].classList.remove('press');show(i);}
+  function reset(){rows.forEach(function(r){r.classList.add('hid');r.classList.remove('new');[].slice.call(r.querySelectorAll('.c1,.c2')).forEach(function(c){c.innerHTML='';});});}
+  function fill(c){c.innerHTML=c.getAttribute('data-f');}
+  async function loop(){
+    while(true){
+      reset();show(0);await wait(2600);
+      await click(1);await wait(700);
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i],c1=r.querySelector('.c1'),c2=r.querySelector('.c2');
+        r.classList.remove('hid');r.classList.add('new');
+        c1.innerHTML='<span class="wa">enviando</span>';await wait(900);fill(c1);
+        c2.innerHTML='<span class="wa">enviando</span>';await wait(1000);fill(c2);
+        await wait(1100);
+      }
+      await wait(1800);
+      await click(2);await wait(2600);
+      await click(0);
+    }
+  }
+  new IntersectionObserver(function(es){live=es[0].isIntersecting;},{threshold:.35}).observe(sheet);
+  loop();
+})();
+</script>
 </body>
 </html>
