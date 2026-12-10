@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruno Meira · Automações para lojistas. Mensalidade zero.</title>
-<meta name="description" content="Faça sua loja responder, enviar e publicar sozinha: comentário em DM, e-mail pelo Gmail e posts prontos. Google Sheets + Apps Script, mensalidade zero.">
+<meta name="description" content="Faça sua loja responder, enviar e publicar sozinha: comentário em DM, campanhas de e-mail e posts prontos. Google Sheets + Apps Script, mensalidade zero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -150,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
 
     <div class="tabs4" role="tablist" aria-label="Soluções">
       <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><span class="st on">Pré-venda</span><div class="ic">💬</div><em class="stg">Converte</em><b>Comentário vira DM</b><span class="s">Responde e manda o link no Direct</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="st soon">Em breve</span><div class="ic">✉</div><em class="stg">Retém</em><b>E-mail pelo Gmail</b><span class="s">Campanhas sem pagar plataforma</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="st soon">Em breve</span><div class="ic">✉</div><em class="stg">Retém</em><b>Campanhas de e-mail</b><span class="s">Você dispara quando quiser</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="st soon">Em breve</span><div class="ic">▦</div><em class="stg">Atrai</em><b>Posts e carrosséis</b><span class="s">Conteúdo da marca em minutos</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4"><span class="st save">Economize</span><div class="ic">★</div><em class="stg">Ciclo completo</em><b>Combo</b><span class="s">As três juntas, com desconto</span></button>
     </div>
@@ -174,9 +174,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
     <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
       <div>
         <span class="etapa">Etapa: reter</span>
-        <h3>Disparo de e-mail pelo Gmail</h3>
-        <p class="promise">Faça o mesmo cliente comprar de novo: campanhas, reativação e avisos direto do seu Gmail, sem pagar plataforma de e-mail.</p>
-        <ul class="b"><li>Lista e mensagens organizadas na planilha</li><li>Envio pelo seu próprio Gmail, com controle de limite</li><li>Registro de cada envio</li></ul>
+        <h3>Campanhas de e-mail</h3>
+        <p class="promise">Faça o mesmo cliente comprar de novo: dispare campanhas para a sua lista na hora que decidir, sem pagar plataforma de e-mail.</p>
+        <ul class="b"><li>Você escolhe a lista e a hora: o disparo é sob demanda, para promoções e lançamentos</li><li>Lista e mensagens organizadas na planilha, com controle de limite diário</li><li>Registro de cada envio</li></ul>
         <div class="cta"><a class="btn dark" href="FORM_URL">Entrar na lista de espera</a></div>
       </div>
       <div class="mini">
@@ -208,14 +208,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
         <span class="etapa">Atrair, converter e reter</span>
         <h3>Combo: loja no piloto automático</h3>
         <p class="promise">Atraia, converta e faça o cliente voltar, sem mensalidade. As três soluções juntas, por menos que a soma.</p>
-        <ul class="b"><li>Comentário vira DM + e-mail pelo Gmail + posts e carrosséis</li><li>Um só suporte e uma só comunidade</li><li>Escolha 2 das 3 ou leve todas</li></ul>
+        <ul class="b"><li>Comentário vira DM + campanhas de e-mail + posts e carrosséis</li><li>Um só suporte e uma só comunidade</li><li>Escolha 2 das 3 ou leve todas</li></ul>
         <div class="cta"><a class="btn dark" href="FORM_URL">Quero saber do combo</a></div>
       </div>
       <div class="mini">
         <h4>O que entra</h4>
         <div class="combo-grid">
           <div class="row"><div><b>Comentário vira DM</b><small>Disponível na pré-venda</small></div><div class="price">R$ 97</div></div>
-          <div class="row"><div><b>E-mail pelo Gmail</b><small>Em breve</small></div><div class="price">Em breve</div></div>
+          <div class="row"><div><b>Campanhas de e-mail</b><small>Em breve</small></div><div class="price">Em breve</div></div>
           <div class="row"><div><b>Posts e carrosséis</b><small>Em breve</small></div><div class="price">Em breve</div></div>
           <div class="row best"><div><b>Combo<span class="tag">Desconto</span></b><small>Preço em definição</small></div><div class="price">Em breve</div></div>
         </div>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
       <span class="arr" aria-hidden="true">→</span>
       <a class="step" href="#escolha" data-go="0"><span class="n">2 · Converter</span><b>Comentário vira DM</b><p>Quem demonstra interesse no post recebe resposta e link na hora.</p></a>
       <span class="arr" aria-hidden="true">→</span>
-      <a class="step" href="#escolha" data-go="1"><span class="n">3 · Reter</span><b>E-mail pelo Gmail</b><p>Traz o cliente de volta para comprar de novo, sem pagar anúncio.</p></a>
+      <a class="step" href="#escolha" data-go="1"><span class="n">3 · Reter</span><b>Campanhas de e-mail</b><p>Traz o cliente de volta para comprar de novo, sem pagar anúncio.</p></a>
     </div>
     <p class="loop">↻ Quem volta comenta, recompra e indica. O ciclo recomeça com a base cada vez maior.</p>
   </div>
