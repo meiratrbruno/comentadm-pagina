@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Meira · Automações para lojistas. Mensalidade zero.</title>
+<meta name="description" content="Faça sua loja responder, enviar e publicar sozinha: comentário em DM, e-mail pelo Gmail e posts prontos. Google Sheets + Apps Script, mensalidade zero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --black:#0e1014;      /* 60% principal */
+  --black2:#161922;
+  --line:#272b36;
+  --parch:#eadfc9;      /* 30% secundária */
+  --parch2:#f5eedf;
+  --green:#3be38b;      /* 10% destaque */
+  --green-d:#1fa862;
+  --text:#f1eee6;
+  --muted:#a9adb8;
+  --ink:#0e1014;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);border:1px solid rgba(59,227,139,.35);background:rgba(59,227,139,.08);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.btn{display:inline-block;background:var(--green);color:var(--ink);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:12px;font-size:17px;box-shadow:0 8px 30px rgba(59,227,139,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(59,227,139,.35)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+.btn.dark{background:var(--black);color:var(--text);box-shadow:none}
+.small{font-size:14px;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(14,16,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.logo b{color:var(--green)}
+nav .btn{padding:10px 18px;font-size:15px;box-shadow:none}
+
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);font-size:14px}
+.sec-title{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin-bottom:14px}
+
+.hero{padding:60px 0 28px;text-align:center;background:radial-gradient(900px 420px at 50% -10%,rgba(59,227,139,.14),transparent 70%),var(--black)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.025em;max-width:860px;margin:0 auto 16px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{color:var(--muted);font-size:19px;max-width:660px;margin:0 auto}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--green)}
+.nav-links a.btn{color:var(--ink)}
+.proof a.btn{color:var(--ink)}
+
+.pick{padding:34px 0 20px}
+.pick h2{font-size:clamp(22px,3vw,30px);text-align:center;margin-bottom:6px}
+.pick .hint{text-align:center;color:var(--muted);margin:0 0 22px;font-size:15.5px}
+.tabs4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;background:var(--black2);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s,background .15s;position:relative}
+.tab:hover{border-color:#3a4050;transform:translateY(-2px)}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.tab .ic{width:38px;height:38px;border-radius:10px;background:rgba(59,227,139,.12);color:var(--green);display:grid;place-items:center;font-size:19px;margin-bottom:4px}
+.tab b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:17px;line-height:1.2}
+.tab span.s{font-size:13.5px;color:var(--muted)}
+.tab .st{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.st.on{background:var(--green);color:var(--ink)}
+.st.soon{background:#262b37;color:var(--muted)}
+.st.save{background:#ffe9a8;color:#5b4300}
+.tab[aria-selected="true"]{border-color:var(--green);background:linear-gradient(180deg,#171b24,#11141b);box-shadow:0 0 0 5px rgba(59,227,139,.10)}
+
+.panel{margin-top:18px;background:var(--parch);color:var(--ink);border-radius:22px;padding:34px;display:grid;grid-template-columns:1.15fr 1fr;gap:34px;animation:fade .35s ease}
+.panel[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h3{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:10px}
+.panel .promise{font-size:18px;color:#3d3828;margin:0 0 16px}
+.panel ul.b{list-style:none;padding:0;margin:0 0 22px}
+.panel ul.b li{padding:6px 0 6px 26px;position:relative;font-size:16px;color:#2a2618}
+.panel ul.b li:before{content:"✓";position:absolute;left:0;color:var(--green-d);font-weight:700}
+.panel .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.panel .btn.dark{background:var(--black);color:var(--text)}
+.panel .btn.ghost2{background:transparent;border:1.5px solid #bdb092;color:#2a2618;box-shadow:none}
+.mini h4{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:15px;margin:0 0 10px;color:#4d4838;text-transform:uppercase;letter-spacing:.06em}
+.mini .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--parch2);border:1px solid #d8cbb0;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mini .row.best{border:1.5px solid var(--green-d);background:#fff}
+.mini .row b{font-size:16px}
+.mini .row small{display:block;color:#5b5642;font-size:13px}
+.mini .price{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.mini .tag{background:var(--green);color:var(--ink);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.combo-grid{display:grid;gap:10px}
+.combo-grid .row{margin:0}
+
+.how{padding:56px 0 20px}
+.how .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.how .c{background:var(--black2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.how .c b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:19px;margin-bottom:6px}
+.how .c p{margin:0;color:var(--muted);font-size:15.5px}
+.proof{padding:40px 0 70px}
+.proof .box{display:flex;gap:18px;align-items:center;justify-content:space-between;background:var(--black2);border:1px solid var(--line);border-radius:18px;padding:24px 28px;flex-wrap:wrap}
+.proof p{margin:0;font-size:17px;max-width:640px}
+.proof a{color:var(--green)}
+@media(max-width:900px){.tabs4{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr;padding:24px}.how .grid{grid-template-columns:1fr}.nav-links a.t{display:none}}
+@media(max-width:520px){.tabs4{grid-template-columns:1fr}}
+
+.stg{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.etapa{display:inline-block;background:var(--black);color:var(--green);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.cycle{padding:56px 0 8px}
+.cycle .hint2{color:var(--muted);font-size:17px;margin:0 0 24px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.flow .step{background:var(--black2);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;transition:border-color .15s,transform .15s;display:block}
+.flow .step:hover{border-color:var(--green);transform:translateY(-2px)}
+.flow .n{display:block;color:var(--green);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.flow b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:19px;margin-bottom:6px}
+.flow p{margin:0;color:var(--muted);font-size:15px}
+.flow .arr{align-self:center;color:var(--green);font-size:28px}
+.loop{margin:18px 0 0;text-align:center;color:var(--muted);font-size:15.5px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Bruno <b>Meira</b></a>
+    <div class="nav-links">
+      <a class="t" href="#escolha">Soluções</a>
+      <a class="t" href="#como">Como funciona</a>
+      <a class="btn" href="#escolha">Escolher minha solução</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Feito na prática, na Capsia</span>
+    <h1>Faça sua loja <em>responder, enviar e publicar</em> sozinha. Mensalidade zero.</h1>
+    <p class="lead">Sistemas que rodam no seu Google, criados com Claude, Google Sheets e Apps Script. Escolha o que quer automatizar primeiro.</p>
+  </div>
+</header>
+
+<section class="pick" id="escolha">
+  <div class="wrap">
+    <h2>O que você quer automatizar?</h2>
+    <p class="hint">Escolha uma solução, ou veja o combo com as três.</p>
+
+    <div class="tabs4" role="tablist" aria-label="Soluções">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><span class="st on">Pré-venda</span><div class="ic">💬</div><em class="stg">Converte</em><b>Comentário vira DM</b><span class="s">Responde e manda o link no Direct</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="st soon">Em breve</span><div class="ic">✉</div><em class="stg">Retém</em><b>E-mail pelo Gmail</b><span class="s">Campanhas sem pagar plataforma</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="st soon">Em breve</span><div class="ic">▦</div><em class="stg">Atrai</em><b>Posts e carrosséis</b><span class="s">Conteúdo da marca em minutos</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4"><span class="st save">Economize</span><div class="ic">★</div><em class="stg">Ciclo completo</em><b>Combo</b><span class="s">As três juntas, com desconto</span></button>
+    </div>
+
+    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div>
+        <span class="etapa">Etapa: converter</span>
+        <h3>ComentaDM</h3>
+        <p class="promise">Transforme o interesse em conversa: cada "QUERO" no comentário recebe resposta pública e link na DM, sozinhos.</p>
+        <ul class="b"><li>Resposta no post e mensagem privada com o link</li><li>Simule antes de ligar, sem enviar nada</li><li>Registro de cada envio na sua planilha</li></ul>
+        <div class="cta"><a class="btn dark" href="index.html">Ver o ComentaDM</a><a class="btn ghost2" href="index.html#entrar">Ver os planos</a></div>
+      </div>
+      <div class="mini">
+        <h4>Como ter</h4>
+        <div class="row"><div><b>Montar sozinho</b><small>Planilha, script, aulas e grupo</small></div><div class="price">R$ 97</div></div>
+        <div class="row best"><div><b>Instalo pra você<span class="tag">Melhor escolha</span></b><small>Pronto e funcionando, com 30 dias de suporte</small></div><div class="price">R$ 697</div></div>
+        <div class="row"><div><b>Formação</b><small>Para implantar em outras lojas</small></div><div class="price">Em breve</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div>
+        <span class="etapa">Etapa: reter</span>
+        <h3>Disparo de e-mail pelo Gmail</h3>
+        <p class="promise">Faça o mesmo cliente comprar de novo: campanhas, reativação e avisos direto do seu Gmail, sem pagar plataforma de e-mail.</p>
+        <ul class="b"><li>Lista e mensagens organizadas na planilha</li><li>Envio pelo seu próprio Gmail, com controle de limite</li><li>Registro de cada envio</li></ul>
+        <div class="cta"><a class="btn dark" href="FORM_URL">Entrar na lista de espera</a></div>
+      </div>
+      <div class="mini">
+        <h4>Como ter</h4>
+        <div class="row"><div><b>Montar sozinho</b><small>Planilha, script, aulas e grupo</small></div><div class="price">Em breve</div></div>
+        <div class="row best"><div><b>Instalo pra você<span class="tag">Melhor escolha</span></b><small>Pronto e funcionando, com suporte</small></div><div class="price">Em breve</div></div>
+        <div class="row"><div><b>Formação</b><small>Para implantar em outras lojas</small></div><div class="price">Em breve</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div>
+        <span class="etapa">Etapa: atrair</span>
+        <h3>Gerador de posts e carrosséis</h3>
+        <p class="promise">Mantenha a marca vista todos os dias: posts e carrosséis em minutos, com a sua voz e a sua identidade.</p>
+        <ul class="b"><li>Linhas editoriais e voz da marca na planilha</li><li>Roteiro e legenda prontos com Claude</li><li>Fluxo de aprovação antes de publicar</li></ul>
+        <div class="cta"><a class="btn dark" href="FORM_URL">Entrar na lista de espera</a></div>
+      </div>
+      <div class="mini">
+        <h4>Como ter</h4>
+        <div class="row"><div><b>Montar sozinho</b><small>Planilha, prompts, aulas e grupo</small></div><div class="price">Em breve</div></div>
+        <div class="row best"><div><b>Instalo pra você<span class="tag">Melhor escolha</span></b><small>Pronto e funcionando, com suporte</small></div><div class="price">Em breve</div></div>
+        <div class="row"><div><b>Formação</b><small>Para implantar em outras lojas</small></div><div class="price">Em breve</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+      <div>
+        <span class="etapa">Atrair, converter e reter</span>
+        <h3>Combo: loja no piloto automático</h3>
+        <p class="promise">Atraia, converta e faça o cliente voltar, sem mensalidade. As três soluções juntas, por menos que a soma.</p>
+        <ul class="b"><li>Comentário vira DM + e-mail pelo Gmail + posts e carrosséis</li><li>Um só suporte e uma só comunidade</li><li>Escolha 2 das 3 ou leve todas</li></ul>
+        <div class="cta"><a class="btn dark" href="FORM_URL">Quero saber do combo</a></div>
+      </div>
+      <div class="mini">
+        <h4>O que entra</h4>
+        <div class="combo-grid">
+          <div class="row"><div><b>Comentário vira DM</b><small>Disponível na pré-venda</small></div><div class="price">R$ 97</div></div>
+          <div class="row"><div><b>E-mail pelo Gmail</b><small>Em breve</small></div><div class="price">Em breve</div></div>
+          <div class="row"><div><b>Posts e carrosséis</b><small>Em breve</small></div><div class="price">Em breve</div></div>
+          <div class="row best"><div><b>Combo<span class="tag">Desconto</span></b><small>Preço em definição</small></div><div class="price">Em breve</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cycle">
+  <div class="wrap">
+    <h2 class="sec-title">Três etapas, um ciclo de vendas</h2>
+    <p class="hint2">Cada solução cuida de uma etapa. Juntas, o cliente entra, compra e volta.</p>
+    <div class="flow">
+      <a class="step" href="#escolha" data-go="2"><span class="n">1 · Atrair</span><b>Posts e carrosséis</b><p>Mantêm a marca vista e enchem o topo: mais gente chega ao seu perfil.</p></a>
+      <span class="arr" aria-hidden="true">→</span>
+      <a class="step" href="#escolha" data-go="0"><span class="n">2 · Converter</span><b>Comentário vira DM</b><p>Quem demonstra interesse no post recebe resposta e link na hora.</p></a>
+      <span class="arr" aria-hidden="true">→</span>
+      <a class="step" href="#escolha" data-go="1"><span class="n">3 · Reter</span><b>E-mail pelo Gmail</b><p>Traz o cliente de volta para comprar de novo, sem pagar anúncio.</p></a>
+    </div>
+    <p class="loop">↻ Quem volta comenta, recompra e indica. O ciclo recomeça com a base cada vez maior.</p>
+  </div>
+</section>
+
+<section class="how" id="como">
+  <div class="wrap">
+    <h2 class="sec-title">Em todas as soluções, o caminho é o mesmo</h2>
+    <div class="grid">
+      <div class="c"><b>1. Escolha</b><p>Comece pela solução que mais pesa na sua rotina. O resto você adiciona depois.</p></div>
+      <div class="c"><b>2. Monte ou peça pronto</b><p>Siga o passo a passo, ou deixe que eu instale na sua conta, com treinamento e suporte.</p></div>
+      <div class="c"><b>3. Rode sem mensalidade</b><p>Tudo funciona no seu Google. Você paga uma vez, e o sistema é seu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof">
+  <div class="wrap">
+    <div class="box">
+      <p><b>Criado na prática.</b> Estas automações rodam na <a href="https://www.capsia.com.br/?utm_source=hub&amp;utm_medium=landing&amp;utm_campaign=prova&amp;utm_content=capsia-com-br" target="_blank" rel="noopener">capsia.com.br</a>, a loja de moda feminina do criador, Bruno Meira.</p>
+      <a class="btn" href="#escolha">Escolher minha solução</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Bruno Meira</b> · Automações para lojistas</p>
+    <p>Resultados variam conforme a sua operação e as regras das plataformas. Instagram, Meta e Google são marcas de seus respectivos donos; estes produtos não são afiliados a elas.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  function pick(i){
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');});
+    panels.forEach(function(p,k){p.hidden=(k!==i);});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){pick((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus();}
+      if(e.key==='ArrowLeft'){pick((i+tabs.length-1)%tabs.length);tabs[(i+tabs.length-1)%tabs.length].focus();}
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){
+    a.addEventListener('click',function(){pick(parseInt(a.getAttribute('data-go'),10));});
+  });
+  var h=location.hash.replace('#','');
+  var map={dm:0,email:1,posts:2,combo:3};
+  if(map[h]!==undefined)pick(map[h]);
+})();
+</script>
+</body>
+</html>
