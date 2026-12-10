@@ -118,6 +118,13 @@ th,td{padding:9px 12px;border-bottom:1px solid #eceef1;text-align:left;white-spa
 th{background:#fafafa;font-weight:600;color:#444}
 .ok{background:#dcfce9;color:#0f6b3a;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px}
 .te{background:#fff4d6;color:#7a5a00;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px}
+.sheet-intro{margin-top:34px;max-width:640px}
+.sheet-intro h3{font-size:20px;margin:0 0 6px}
+.sheet-intro p{margin:0;color:#4d4838;font-size:15.5px}
+.sheet-intro+.sheet{margin-top:16px}
+th.g{background:#eefbf4;color:#0f6b3a;border-left:1px solid #d3eede}
+td:nth-child(5),td:nth-child(6){border-left:1px solid #eceef1}
+.er{background:#fde4e4;color:#9a1f1f;border-radius:99px;padding:2px 9px;font-weight:600;font-size:12px}
 .sheet-cap{padding:10px 14px;font-size:12px;color:#777;background:#fafafa}
 
 .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -233,21 +240,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
       <div class="step"><h3>Você publica</h3><p>Post ou Reels com a chamada "comente QUERO".</p></div>
       <div class="step"><h3>Cliente comenta</h3><p>O script detecta a palavra-chave (no post que você escolher, ou em todos).</p></div>
       <div class="step"><h3>Resposta + DM</h3><p>Resposta pública e mensagem privada com o link, no texto que você definiu.</p></div>
-      <div class="step"><h3>Tudo registrado</h3><p>Cada ação cai no log, com status de enviada, teste ou erro.</p></div>
+      <div class="step"><h3>Tudo registrado</h3><p>Cada comentário vira uma linha, com o status de cada envio: enviada, simulação ou erro.</p></div>
     </div>
 
+    <div class="sheet-intro">
+      <h3>Seu registro de disparos</h3>
+      <p>A planilha guarda <b>1 linha por comentário</b>. Duas colunas mostram o que saiu para cada cliente: a <b>resposta pública</b> no post e a <b>DM</b> com o link.</p>
+    </div>
     <div class="sheet" aria-label="Exemplo de planilha de controle">
       <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:8px">ComentaDM · planilha de controle</span></div>
       <div class="tabs"><span>Automacoes</span><span class="on">Disparos</span><span>Config</span></div>
       <div class="scroll">
         <table>
-          <tr><th>Quando</th><th>Regra</th><th>Usuário</th><th>Comentário</th><th>Ação</th><th>Status</th></tr>
-          <tr><td>09/12 10:02</td><td>R1</td><td>@cliente.exemplo</td><td>Quero essa blusa</td><td>Resposta pública</td><td><span class="ok">enviada</span></td></tr>
-          <tr><td>09/12 10:02</td><td>R1</td><td>@cliente.exemplo</td><td>Quero essa blusa</td><td>DM</td><td><span class="ok">enviada</span></td></tr>
-          <tr><td>09/12 10:41</td><td>R1</td><td>@outra.cliente</td><td>QUERO</td><td>DM</td><td><span class="te">teste</span></td></tr>
+          <tr><th>Quando</th><th>Regra</th><th>Usuário</th><th>Comentário</th><th class="g">Disparo 1 · Resposta pública</th><th class="g">Disparo 2 · DM com o link</th></tr>
+          <tr><td>09/12 10:02</td><td>R1</td><td>@cliente.exemplo</td><td>Quero essa blusa</td><td><span class="ok">enviada · 10:02</span></td><td><span class="ok">enviada · 10:02</span></td></tr>
+          <tr><td>09/12 10:41</td><td>R1</td><td>@outra.cliente</td><td>QUERO</td><td><span class="ok">enviada · 10:41</span></td><td><span class="te">simulação</span></td></tr>
+          <tr><td>09/12 11:15</td><td>R1</td><td>@mais.uma</td><td>quero! tem no M?</td><td><span class="ok">enviada · 11:15</span></td><td><span class="er">erro · reenviar</span></td></tr>
         </table>
       </div>
-      <div class="sheet-cap">Exemplo ilustrativo com dados fictícios.</div>
+      <div class="sheet-cap">Exemplo ilustrativo com dados fictícios. Cada envio fica com status e horário, e a chave de controle evita responder o mesmo comentário duas vezes.</div>
     </div>
   </div>
 </section>
