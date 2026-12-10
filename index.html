@@ -161,6 +161,36 @@ tr.new{animation:rowIn .6s ease}
 .about p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .about p{color:#cfd1d8;font-size:18px;margin:0 0 12px}
 
+.econ{background:var(--black);color:var(--text);border-radius:16px;padding:20px 24px;margin:0 0 28px;font-size:16.5px}
+.econ b{color:var(--green)}
+.econ small{display:block;color:var(--muted);font-size:12.5px;margin-top:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;margin-top:8px}
+.plan{background:var(--black2);border:1px solid var(--line);border-radius:20px;padding:30px 26px;color:var(--text);display:flex;flex-direction:column;position:relative}
+.plan.best{border:1.5px solid var(--green);background:linear-gradient(180deg,#171b24,#11141b);box-shadow:0 0 0 6px rgba(59,227,139,.12),0 24px 60px rgba(0,0,0,.35)}
+.plan h3{font-size:22px;margin:0 0 6px}
+.plan .for{color:var(--muted);font-size:14.5px;margin:0 0 16px;min-height:46px}
+.plan .p{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:46px;font-weight:700;line-height:1}
+.plan .p small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin:8px 0 0}
+.light .plan .small{color:var(--muted)}
+.plan .eq{font-size:13.5px;color:var(--green);margin:10px 0 0;min-height:40px}
+.plan ul{list-style:none;padding:0;margin:14px 0 22px;flex:1}
+.plan li{padding:8px 0 8px 26px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.plan .btn{display:block;text-align:center;padding:14px;font-size:16px}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:99px;white-space:nowrap}
+.plan.soon .p{font-size:32px;color:var(--muted);line-height:1.4}
+.compare{margin-top:44px}
+.compare h3{font-size:22px;margin:0 0 14px}
+.cmp{background:var(--parch2);border:1px solid #d8cbb0;border-radius:14px}
+.cmp table{min-width:600px;font-size:15px;color:#2a2618}
+.cmp th,.cmp td{white-space:normal;text-align:center;border-bottom:1px solid #e3d8bf}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{background:#efe5cd;color:#2a2618}
+.cmp .hl{background:rgba(59,227,139,.14)}
+.cmp th.hl{background:rgba(59,227,139,.28)}
+.cmp .y{color:var(--green-d);font-weight:700}
+.cmp .n{color:#a79c82}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan .for,.plan .eq{min-height:0}}
 .price-card{max-width:560px;margin:0 auto;background:linear-gradient(180deg,#171b24,#11141b);border:1.5px solid var(--green);border-radius:22px;padding:36px;text-align:center;box-shadow:0 0 0 6px rgba(59,227,139,.07),0 30px 80px rgba(0,0,0,.4)}
 .price-card .tag{display:inline-block;background:var(--green);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:16px}
 .price-card .p{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:62px;font-weight:700;line-height:1}
@@ -346,19 +376,83 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
 
 <section class="light" id="entrar">
   <div class="wrap">
-    <div class="price-card" style="color:var(--text)">
-      <span class="tag">Preço de lançamento</span>
-      <div class="p">R$ 97<small>pagamento único</small></div>
-      <ul>
-        <li>Planilha + script do ComentaDM</li>
-        <li>Aulas passo a passo (com as permissões da Meta)</li>
-        <li>Grupo de suporte</li>
-        <li>Melhorias futuras para quem entra agora</li>
-        <li>Garantia de 7 dias: peça o reembolso se não for para você</li>
-      </ul>
-      <!-- TROCAR pelo link real do checkout (Cakto) -->
-      <a class="btn" href="CHECKOUT_URL">Quero montar o meu por R$ 97</a>
-      <p class="or small">Prefere que eu instale na sua loja? <a href="FORM_URL">Entre na lista</a></p>
+    <h2 class="sec-title">Escolha como ter o ComentaDM na sua loja</h2>
+    <p class="sec-sub">Monte você mesmo ou receba pronto e funcionando. Nos dois casos, mensalidade zero.</p>
+
+    <div class="econ">
+      <b>Quanto custa ficar com uma ferramenta paga?</b> Plataformas de automação de DM costumam cobrar de <b>R$ 80 a R$ 220 por mês</b>, e o valor sobe com o número de contatos. Em 12 meses, são de <b>R$ 950 a R$ 2.650</b>. Aqui você paga uma vez.
+      <small>Referência: planos públicos de ferramentas de automação de DM em dez/2026, de US$ 14 a US$ 39 por mês, com dólar a R$ 5,70. Os valores variam.</small>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Montar sozinho</h3>
+        <p class="for">Para quem topa seguir o passo a passo e quer o menor investimento.</p>
+        <div class="p">R$ 97<small>pagamento único</small></div>
+        <p class="eq">Menos que 1 mês de uma ferramenta paga.</p>
+        <ul>
+          <li>Planilha + script do ComentaDM</li>
+          <li>Aulas passo a passo, com as permissões da Meta</li>
+          <li>Grupo de suporte</li>
+          <li>Melhorias futuras para quem entra agora</li>
+          <li>Garantia de 7 dias</li>
+        </ul>
+        <!-- TROCAR pelo link real do checkout (Cakto) -->
+        <a class="btn" href="CHECKOUT_URL">Quero montar o meu por R$ 97</a>
+      </div>
+
+      <div class="plan best">
+        <span class="tag">Melhor escolha</span>
+        <h3>Instalo pra você</h3>
+        <p class="for">Para quem quer o sistema pronto e funcionando, sem mexer em código.</p>
+        <div class="p">R$ 697<small>pagamento único</small></div>
+        <p class="eq">Equivale a cerca de 3 meses de uma ferramenta de R$ 220 por mês.</p>
+        <ul>
+          <li>Tudo do plano "Montar sozinho"</li>
+          <li>Instalação feita por mim, na sua conta</li>
+          <li>Permissões da Meta configuradas, sem compartilhar senha</li>
+          <li>Regras e textos montados com você</li>
+          <li>Teste ponta a ponta em post real</li>
+          <li>Treinamento de uso e manutenção</li>
+          <li>30 dias de suporte por mensagem</li>
+        </ul>
+        <a class="btn" href="FORM_URL">Quero que instalem pra mim</a>
+        <p class="small" style="margin:12px 0 0;text-align:center">Atendimento por ordem de inscrição.</p>
+      </div>
+
+      <div class="plan soon">
+        <h3>Formação</h3>
+        <p class="for">Para quem quer implantar o ComentaDM em outras lojas.</p>
+        <div class="p">Em breve</div>
+        <p class="eq" style="color:var(--muted)">Abriremos para quem já tem um case rodando.</p>
+        <ul>
+          <li>Método completo de implantação</li>
+          <li>Licença para atender outros lojistas</li>
+          <li>Materiais e apoio para vender</li>
+        </ul>
+        <a class="btn ghost" href="FORM_URL">Entrar na lista</a>
+      </div>
+    </div>
+
+    <p class="small" style="margin:18px 0 0">A aprovação e os prazos da Meta não dependem de nós. Exige conta profissional do Instagram ligada a uma Página do Facebook.</p>
+
+    <div class="compare">
+      <h3>Compare os planos</h3>
+      <div class="cmp scroll">
+        <table>
+          <tr><th></th><th>Montar sozinho</th><th class="hl">Instalo pra você</th><th>Formação</th></tr>
+          <tr><td>Planilha + script</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+          <tr><td>Aulas passo a passo</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+          <tr><td>Grupo de suporte</td><td class="y">✓</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+          <tr><td>Instalação feita por mim</td><td class="n">–</td><td class="y hl">✓</td><td class="n">–</td></tr>
+          <tr><td>Permissões da Meta configuradas</td><td class="n">–</td><td class="y hl">✓</td><td class="n">–</td></tr>
+          <tr><td>Teste em post real</td><td class="n">–</td><td class="y hl">✓</td><td class="n">–</td></tr>
+          <tr><td>Treinamento de uso e manutenção</td><td class="n">–</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+          <tr><td>Suporte individual por 30 dias</td><td class="n">–</td><td class="y hl">✓</td><td class="y">✓</td></tr>
+          <tr><td>Licença para atender outros lojistas</td><td class="n">–</td><td class="n hl">–</td><td class="y">✓</td></tr>
+          <tr><td><b>Investimento</b></td><td><b>R$ 97</b></td><td class="hl"><b>R$ 697</b></td><td><b>Em breve</b></td></tr>
+        </table>
+      </div>
     </div>
   </div>
 </section>
